@@ -29,6 +29,36 @@ class SignaturepadJavascriptTest < ActiveScaffold::TestSupport::Javascript::Test
     end
   end
 
+  def test_typed_signature_works_without_jquery_trim
+    visit_javascript_fixture <<~HTML
+      <div id="typed-pad">
+        <input class="name">
+        <div class="sigWrapper">
+          <div class="typed" style="font-size: 20px; display: inline-block"></div>
+          <canvas width="250" height="100"></canvas>
+        </div>
+        <input class="output" type="hidden">
+      </div>
+    HTML
+
+    execute_script <<~'JS'
+      delete jQuery.trim;
+      jQuery('#typed-pad').signaturePad({drawOnly: false});
+      jQuery('#typed-pad .name').val(' \t<Ada>\n ').trigger('keyup');
+    JS
+
+    assert_javascript "jQuery('#typed-pad .typed').text() === '<Ada>'"
+    assert_javascript "jQuery('#typed-pad .typed').children().length === 0"
+
+    execute_script <<~'JS'
+      jQuery('#typed-pad .name').val(' \t\n ').trigger('blur');
+    JS
+
+    assert_javascript "jQuery('#typed-pad .typed').text() === ''"
+    assert_javascript "jQuery('#typed-pad .typed')[0].style.fontSize === '20px'"
+    assert_no_javascript_errors
+  end
+
   private
 
   def signaturepad_fixture
