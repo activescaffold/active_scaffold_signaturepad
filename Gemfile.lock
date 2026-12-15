@@ -1,13 +1,13 @@
 GIT
   remote: https://github.com/activescaffold/active_scaffold.git
-  revision: b9d005411590a5e65f08fc4e8fb44c83ee772b8e
+  revision: 85af24e646a627fbae3b75f28b0898db02fea34e
   branch: master
   specs:
-    active_scaffold (4.4.6)
+    active_scaffold (4.4.10)
       html_attrs (~> 1.1)
       ice_nine (~> 0.11)
       method_source (~> 1.1)
-      rails (>= 7.2.0)
+      rails (>= 8.1.0)
       request_store (~> 1.3)
 
 PATH
